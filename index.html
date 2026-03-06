@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Your Account - Prominence Bank</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f8fafc;
+            color: #333;
+        }
+
+        /* HEADER */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a3a52;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            flex: 1;
+            margin-left: 50px;
+        }
+
+        .nav-links a {
+            color: #1a3a52;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00a8e8;
+        }
+
+        .login-btn {
+            background: #00a8e8;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #0088b8;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #1a3a52 0%, #2c5282 100%);
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 168, 232, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 168, 232, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: #00a8e8;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .hero-cta:hover {
+            background: white;
+            color: #1a3a52;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            padding: 60px 40px;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 48px;
+            color: #1a3a52;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            padding: 32px 24px;
+            background: #f8fafc;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+            border-color: #00a8e8;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00a8e8 0%, #0088b8 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1a3a52;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* FORM SECTION */
+        .form-section {
+            padding: 80px 40px;
+            background: linear-gradient(to bottom, #f8fafc, white);
+        }
+
+        .form-section-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .form-intro {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .form-intro h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a3a52;
+            margin-bottom: 16px;
+        }
+
+        .form-intro p {
+            font-size: 16px;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* EMBEDDED FORM STYLING */
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+            border: 1px solid #e0e0e0;
+        }
+
+        /* Form styles from form-final.html adapted */
+        .form-header {
+            background: white;
+            padding: 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .form-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a3a52;
+            margin-bottom: 40px;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .step-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .step-nav::before {
+            content: '';
+            position: absolute;
+            top: 18px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ddd;
+            z-index: 0;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ddd;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 8px;
+            transition: all 0.3s;
+        }
+
+        .step-item.active .step-number {
+            background: #1a3a52;
+            color: white;
+        }
+
+        .step-item.completed .step-number {
+            background: #00a8e8;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            font-weight: 500;
+            max-width: 90px;
+        }
+
+        .step-item.active .step-label {
+            color: #1a3a52;
+            font-weight: 600;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .progress-text {
+            font-weight: 600;
+            color: #1a3a52;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 3px;
+            background: #ddd;
+            border-radius: 2px;
+            margin: 0 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #00a8e8;
+            transition: width 0.3s;
+        }
+
+        .progress-percent {
+            color: #666;
+            font-size: 13px;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .form-body {
+            padding: 40px;
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .step-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1a3a52;
+            margin-bottom: 12px;
+        }
+
+        .step-desc {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            color: #1a3a52;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required::after {
+            content: ' *';
+            color: #e74c3c;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #00a8e8;
+            box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.1);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            padding: 24px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .card:hover {
+            border-color: #00a8e8;
+            background: #f0f8ff;
+        }
+
+        .card.selected {
+            border-color: #00a8e8;
+            background: #f0f8ff;
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: #1a3a52;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .form-nav {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            padding: 40px;
+            border-top: 1px solid #e0e0e0;
+            background: #f9f9f9;
+        }
+
+        .btn {
+            padding: 12px 32px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-back {
+            background: white;
+            color: #1a3a52;
+            border: 1px solid #ddd;
+        }
+
+        .btn-back:hover:not(:disabled) {
+            background: #f5f5f5;
+        }
+
+        .btn-back:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-save {
+            background: white;
+            color: #00a8e8;
+            border: 1px solid #00a8e8;
+        }
+
+        .btn-save:hover {
+            background: #f0f8ff;
+        }
+
+        .btn-next {
+            background: #00a8e8;
+            color: white;
+        }
+
+        .btn-next:hover {
+            background: #0088b8;
+        }
+
+        .file-upload {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #f9f9f9;
+        }
+
+        .file-upload:hover {
+            border-color: #00a8e8;
+            background: #f0f8ff;
+        }
+
+        .file-upload.drag {
+            border-color: #00a8e8;
+            background: #f0f8ff;
+        }
+
+        .file-text {
+            font-weight: 600;
+            color: #1a3a52;
+            margin-bottom: 4px;
+        }
+
+        .file-hint {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .file-list {
+            margin-top: 16px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .file-name {
+            font-size: 14px;
+            color: #1a3a52;
+        }
+
+        .file-remove {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: #e74c3c;
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-group.error .error-msg {
+            display: block;
+        }
+
+        .message {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 16px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .message.show {
+            opacity: 1;
+        }
+
+        .message.success {
+            background: #00a8e8;
+            color: white;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #1a3a52;
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 80px;
+        }
+
+        .footer p {
+            margin-bottom: 16px;
+            opacity: 0.9;
+        }
+
+        .footer a {
+            color: #00a8e8;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer a:hover {
+            opacity: 0.8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .features {
+                padding: 40px 20px;
+            }
+
+            .form-section {
+                padding: 40px 20px;
+            }
+
+            .features-title {
+                font-size: 24px;
+            }
+
+            .form-intro h2 {
+                font-size: 26px;
+            }
+
+            .step-label {
+                font-size: 11px;
+                max-width: 70px;
+            }
+
+            .form-nav {
+                flex-wrap: wrap;
+            }
+
+            .btn {
+                flex: 1;
+                min-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <span class="logo">PROMINENCE</span>
+        <nav class="nav-links">
+            <a href="#features">Why Us</a>
+            <a href="#form">Open Account</a>
+        </nav>
+        <button class="login-btn">Login</button>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Open Your Account Today</h1>
+            <p>Secure, global digital banking for individuals and businesses. Complete your application in just 7 simple steps.</p>
+            <button class="hero-cta" onclick="document.getElementById('form').scrollIntoView()">Get Started →</button>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+        <div class="features-container">
+            <h2 class="features-title">Why Choose Prominence Bank?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Bank-Grade Security</h3>
+                    <p>Your accounts are protected with industry-leading encryption and 24/7 monitoring.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Reach</h3>
+                    <p>Access international banking services and manage multi-currency accounts seamlessly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast Approval</h3>
+                    <p>Complete your application online and receive status updates within 2-3 business days.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Flexible Options</h3>
+                    <p>Choose from personal, corporate, or investment banking tailored to your needs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>24/7 Access</h3>
+                    <p>Manage your accounts anytime, anywhere with our mobile and web platforms.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>Fully Compliant</h3>
+                    <p>Licensed and regulated under the ETMO framework with strict KYC/AML standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="form-section" id="form">
+        <div class="form-section-container">
+            <div class="form-intro">
+                <h2>Complete Your Application</h2>
+                <p>Follow our simple 7-step process to open your account. It takes just 10-15 minutes and you can save your progress at any time.</p>
+            </div>
+
+            <div class="form-container">
+                <form id="form" style="all: unset;">
+                    <div class="form-header">
+                        <h2 class="form-title">Open Your Personal Account</h2>
+
+                        <div class="steps-container">
+                            <div class="step-nav">
+                                <div class="step-item active">
+                                    <div class="step-number">1</div>
+                                    <div class="step-label">Account Type</div>
+                                </div>
+                                <div class="step-item">
+                                    <div class="step-number">2</div>
+                                    <div class="step-label">Personal Details</div>
+                                </div>
+                                <div class="step-item">
+                                    <div class="step-number">3</div>
+                                    <div class="step-label">Address & Contact</div>
+                                </div>
+                                <div class="step-item">
+                                    <div class="step-number">4</div>
+                                    <div class="step-label">Transaction Profile</div>
+                                </div>
+                                <div class="step-item">
+                                    <div class="step-number">5</div>
+                                    <div class="step-label">Source of Funds</div>
+                                </div>
+                                <div class="step-item">
+                                    <div class="step-number">6</div>
+                                    <div class="step-label">KYC Uploads</div>
+                                </div>
+                                <div class="step-item">
+                                    <div class="step-number">7</div>
+                                    <div class="step-label">Review & Submit</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="progress-info">
+                            <div class="progress-text"><span id="step">Step 1</span> of 7</div>
+                            <div class="progress-bar">
+                                <div id="fill" class="progress-fill"></div>
+                            </div>
+                            <div class="progress-percent"><span id="percent">14% Complete</span></div>
+                        </div>
+                    </div>
+
+                    <div class="form-body">
+                        <!-- STEP 1: Account Type -->
+                        <div class="step-content active" data-step="1">
+                            <h2 class="step-title">What type of account would you like?</h2>
+                            <p class="step-desc">Select the account type that best suits your banking needs.</p>
+
+                            <div class="form-group">
+                                <div class="cards-grid">
+                                    <label class="card selected">
+                                        <input type="radio" name="accountType" value="personal" checked required>
+                                        <div class="card-title">Personal Banking</div>
+                                        <div class="card-desc">For individual banking and day-to-day transactions</div>
+                                    </label>
+                                    <label class="card">
+                                        <input type="radio" name="accountType" value="business" required>
+                                        <div class="card-title">Business Banking</div>
+                                        <div class="card-desc">For entrepreneurs and small business owners</div>
+                                    </label>
+                                    <label class="card">
+                                        <input type="radio" name="accountType" value="ktt" required>
+                                        <div class="card-title">KTT Account</div>
+                                        <div class="card-desc">For international trade and commerce</div>
+                                    </label>
+                                </div>
+                                <div class="error-msg">Required</div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: Personal Details -->
+                        <div class="step-content" data-step="2">
+                            <h2 class="step-title">Tell us about yourself</h2>
+                            <p class="step-desc">Please provide your personal information.</p>
+
+                            <div class="form-group">
+                                <label class="required">Full Name</label>
+                                <input type="text" name="fullName" required>
+                                <div class="error-msg">Required</div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="required">Date of Birth</label>
+                                    <input type="date" name="dob" required>
+                                    <div class="error-msg">Required</div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="required">Nationality</label>
+                                    <select name="nationality" required>
+                                        <option value="">Select nationality</option>
+                                        <option value="bd">Bangladesh</option>
+                                        <option value="us">United States</option>
+                                        <option value="uk">United Kingdom</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <div class="error-msg">Required</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">Occupation</label>
+                                <input type="text" name="occupation" required>
+                                <div class="error-msg">Required</div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3: Address & Contact -->
+                        <div class="step-content" data-step="3">
+                            <h2 class="step-title">Where should we contact you?</h2>
+                            <p class="step-desc">Provide your address and contact information.</p>
+
+                            <div class="form-group">
+                                <label class="required">Email Address</label>
+                                <input type="email" name="email" required>
+                                <div class="error-msg">Required</div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="required">Phone Number</label>
+                                    <input type="tel" name="phone" required>
+                                    <div class="error-msg">Required</div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="required">Country</label>
+                                    <select name="country" required>
+                                        <option value="">Select country</option>
+                                        <option value="bd">Bangladesh</option>
+                                        <option value="us">United States</option>
+                                        <option value="uk">United Kingdom</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <div class="error-msg">Required</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">Street Address</label>
+                                <input type="text" name="address" required>
+                                <div class="error-msg">Required</div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="required">City</label>
+                                    <input type="text" name="city" required>
+                                    <div class="error-msg">Required</div>
+                                </div>
+                                <div class="form-group">
+                                    <label>State/Province</label>
+                                    <input type="text" name="state">
+                                </div>
+                                <div class="form-group">
+                                    <label class="required">ZIP/Postal Code</label>
+                                    <input type="text" name="zip" required>
+                                    <div class="error-msg">Required</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 4: Transaction Profile -->
+                        <div class="step-content" data-step="4">
+                            <h2 class="step-title">Tell us about your transactions</h2>
+                            <p class="step-desc">Help us understand your expected account activity.</p>
+
+                            <div class="form-group">
+                                <label class="required">Expected annual turnover</label>
+                                <select name="turnover" required>
+                                    <option value="">Select range</option>
+                                    <option value="0-50k">$0 - $50,000</option>
+                                    <option value="50k-250k">$50,000 - $250,000</option>
+                                    <option value="250k-1m">$250,000 - $1,000,000</option>
+                                    <option value="1m+">$1,000,000+</option>
+                                </select>
+                                <div class="error-msg">Required</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">Primary use of account</label>
+                                <select name="accountUse" required>
+                                    <option value="">Select primary use</option>
+                                    <option value="business">Business transactions</option>
+                                    <option value="investment">Investment</option>
+                                    <option value="personal">Personal use</option>
+                                    <option value="trade">International trade</option>
+                                </select>
+                                <div class="error-msg">Required</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Additional notes</label>
+                                <textarea name="notes" rows="4"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- STEP 5: Source of Funds -->
+                        <div class="step-content" data-step="5">
+                            <h2 class="step-title">Source of funds</h2>
+                            <p class="step-desc">Please confirm the primary source of your funds.</p>
+
+                            <div class="form-group">
+                                <label class="required">Primary source of funds</label>
+                                <select name="sourceOfFunds" required>
+                                    <option value="">Select source</option>
+                                    <option value="employment">Employment/Salary</option>
+                                    <option value="business">Business income</option>
+                                    <option value="investment">Investment returns</option>
+                                    <option value="inheritance">Inheritance</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <div class="error-msg">Required</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">I certify that my funds are legally obtained</label>
+                                <input type="checkbox" name="fundsCertify" required style="width: auto; margin-right: 8px;">
+                                <span>Yes, I certify</span>
+                                <div class="error-msg">Required</div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 6: KYC Uploads -->
+                        <div class="step-content" data-step="6">
+                            <h2 class="step-title">Upload your documents</h2>
+                            <p class="step-desc">Please upload copies of your identification and proof of address.</p>
+
+                            <div class="form-group">
+                                <label class="required">Government ID (Passport/License)</label>
+                                <div class="file-upload" id="up1">
+                                    <div class="file-text">Click to upload or drag and drop</div>
+                                    <div class="file-hint">PNG, JPG, PDF up to 5MB</div>
+                                </div>
+                                <input type="file" id="f1" name="identification" accept=".png,.jpg,.jpeg,.pdf">
+                                <div class="file-list" id="l1"></div>
+                                <div class="error-msg">Required</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">Proof of Address</label>
+                                <div class="file-upload" id="up2">
+                                    <div class="file-text">Click to upload or drag and drop</div>
+                                    <div class="file-hint">PNG, JPG, PDF up to 5MB</div>
+                                </div>
+                                <input type="file" id="f2" name="address" accept=".png,.jpg,.jpeg,.pdf">
+                                <div class="file-list" id="l2"></div>
+                                <div class="error-msg">Required</div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 7: Review & Submit -->
+                        <div class="step-content" data-step="7">
+                            <h2 class="step-title">Review & Submit</h2>
+                            <p class="step-desc">Review your information before submitting.</p>
+
+                            <div style="background: #f9f9f9; padding: 20px; border-radius: 4px; margin-bottom: 24px;">
+                                <p>Click "Submit" to complete your account opening application. We will contact you within 2-3 business days.</p>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="required">
+                                    <input type="checkbox" id="agree" name="agree" required style="width: auto; margin-right: 8px;">
+                                    <span>I agree to the terms and conditions and certify all information is accurate.</span>
+                                </label>
+                                <div class="error-msg">Required</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NAVIGATION -->
+                    <div class="form-nav">
+                        <button type="button" class="btn btn-back" id="back" disabled>← Back</button>
+                        <button type="button" class="btn btn-save" id="save">Save & Continue Later</button>
+                        <button type="button" class="btn btn-next" id="next">Next: Personal Details →</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 Prominence Bank. All rights reserved.</p>
+        <p>Licensed under ETMO | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Contact Support</a></p>
+        <p style="margin-top: 24px; opacity: 0.7;">Built for Discretion. Engineered for Security.</p>
+    </footer>
+
+    <div id="msg" class="message"></div>
+
+    <script>
+        let step = 1;
+        const steps = 7;
+        const labels = ['Account Type', 'Personal Details', 'Address & Contact', 'Transaction Profile', 'Source of Funds', 'KYC Uploads', 'Review & Submit'];
+
+        // Setup
+        document.addEventListener('DOMContentLoaded', () => {
+            setupCards();
+            setupFiles();
+            updateUI();
+            loadSaved();
+        });
+
+        // Cards
+        function setupCards() {
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const radio = card.querySelector('input');
+                    radio.checked = true;
+                    selectCard(card);
+                });
+                const radio = card.querySelector('input');
+                radio.addEventListener('change', () => selectCard(card));
+            });
+        }
+
+        function selectCard(card) {
+            const grid = card.closest('.cards-grid');
+            grid.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+        }
+
+        // File upload
+        function setupFiles() {
+            for (let i = 1; i <= 2; i++) {
+                const area = document.getElementById('up' + i);
+                const input = document.getElementById('f' + i);
+                
+                area.addEventListener('click', () => input.click());
+                
+                area.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    area.classList.add('drag');
+                });
+                
+                area.addEventListener('dragleave', () => area.classList.remove('drag'));
+                
+                area.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    area.classList.remove('drag');
+                    input.files = e.dataTransfer.files;
+                    showFiles(input);
+                });
+                
+                input.addEventListener('change', () => showFiles(input));
+            }
+        }
+
+        function showFiles(input) {
+            const list = document.getElementById('l' + input.id[1]);
+            list.innerHTML = '';
+            Array.from(input.files).forEach((file, i) => {
+                const item = document.createElement('div');
+                item.className = 'file-item';
+                item.innerHTML = `
+                    <span class="file-name">${file.name}</span>
+                    <button type="button" class="file-remove" onclick="removeFile('${input.id}', ${i})">×</button>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function removeFile(id, i) {
+            const input = document.getElementById(id);
+            const files = Array.from(input.files);
+            files.splice(i, 1);
+            const dt = new DataTransfer();
+            files.forEach(f => dt.items.add(f));
+            input.files = dt.files;
+            showFiles(input);
+        }
+
+        // Validate
+        function validate(s) {
+            const el = document.querySelector(`.step-content[data-step="${s}"]`);
+            const inputs = el.querySelectorAll('input, select, textarea');
+            let ok = true;
+
+            inputs.forEach(inp => {
+                const grp = inp.closest('.form-group');
+                if (!grp) return;
+                
+                let v = true;
+                if (inp.hasAttribute('required') && !inp.value.trim()) {
+                    v = false;
+                } else if (inp.type === 'email' && inp.value && !inp.value.includes('@')) {
+                    v = false;
+                } else if (inp.type === 'checkbox' && inp.hasAttribute('required') && !inp.checked) {
+                    v = false;
+                }
+                
+                grp.classList.toggle('error', !v);
+                if (!v) ok = false;
+            });
+
+            if (s === 6) {
+                ['f1', 'f2'].forEach(id => {
+                    const inp = document.getElementById(id);
+                    const grp = inp.closest('.form-group');
+                    if (!inp.files.length) {
+                        grp.classList.add('error');
+                        ok = false;
+                    }
+                });
+            }
+
+            return ok;
+        }
+
+        // Next
+        function next() {
+            if (!validate(step)) return;
+            if (step < steps) {
+                step++;
+                updateUI();
+                document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                submit();
+            }
+        }
+
+        // Back
+        function back() {
+            if (step > 1) {
+                step--;
+                updateUI();
+                document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // UI
+        function updateUI() {
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            document.querySelector(`.step-content[data-step="${step}"]`).classList.add('active');
+
+            document.querySelectorAll('.step-item').forEach((el, i) => {
+                el.classList.remove('active', 'completed');
+                if (i + 1 === step) el.classList.add('active');
+                else if (i + 1 < step) el.classList.add('completed');
+            });
+
+            const pct = Math.round((step / steps) * 100);
+            document.getElementById('fill').style.width = pct + '%';
+            document.getElementById('percent').textContent = pct + '% Complete';
+            document.getElementById('step').textContent = 'Step ' + step;
+
+            const btn = document.getElementById('next');
+            btn.textContent = step === steps ? 'Submit Application' : `Next: ${labels[step]} →`;
+
+            document.getElementById('back').disabled = step === 1;
+        }
+
+        // Save
+        function save() {
+            const data = new FormData(document.getElementById('form'));
+            const obj = { step, data: Object.fromEntries(data) };
+            localStorage.setItem('prominence_form', JSON.stringify(obj));
+            showMsg('✓ Progress saved! You can continue later.', 'success');
+        }
+
+        // Load
+        function loadSaved() {
+            const saved = localStorage.getItem('prominence_form');
+            if (saved) {
+                const obj = JSON.parse(saved);
+                step = obj.step;
+                Object.entries(obj.data).forEach(([k, v]) => {
+                    const inp = document.querySelector(`[name="${k}"]`);
+                    if (inp) {
+                        if (inp.type === 'radio' || inp.type === 'checkbox') {
+                            inp.checked = inp.value === v;
+                            if (inp.checked && inp.type === 'radio') inp.dispatchEvent(new Event('change'));
+                        } else {
+                            inp.value = v;
+                        }
+                    }
+                });
+                updateUI();
+            }
+        }
+
+        // Submit
+        function submit() {
+            if (!validate(step)) return;
+            const data = new FormData(document.getElementById('form'));
+            const obj = Object.fromEntries(data);
+            console.log('SUBMITTED:', obj);
+            showMsg('✓ Application submitted! We will contact you within 2-3 business days.', 'success');
+            localStorage.removeItem('prominence_form');
+            setTimeout(() => {
+                document.getElementById('form').reset();
+                step = 1;
+                updateUI();
+                document.querySelector('.hero').scrollIntoView({ behavior: 'smooth' });
+            }, 3000);
+        }
+
+        // Message
+        function showMsg(text, type) {
+            const msg = document.getElementById('msg');
+            msg.textContent = text;
+            msg.className = 'message show ' + type;
+            setTimeout(() => msg.classList.remove('show'), 4000);
+        }
+
+        // Events
+        document.getElementById('next').addEventListener('click', next);
+        document.getElementById('back').addEventListener('click', back);
+        document.getElementById('save').addEventListener('click', save);
+    </script>
+</body>
+</html>
